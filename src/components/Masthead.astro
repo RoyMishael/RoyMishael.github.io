@@ -1,0 +1,20 @@
+---
+// The masthead: the name, then the profile links. The home page names Roy in its h1 and adds a jump to the work index,
+// which src/scripts/work-link.js turns into a glide for a click or tap;
+// other pages link the name back home.
+import ProfileLinks from './ProfileLinks.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  home?: boolean;
+}
+
+const { home = false } = Astro.props;
+---
+<header class="page top">
+  {home ? <h1 class="name">{site.name}</h1> : <a class="name-link" href="/">{site.name}</a>}
+  <nav class="profiles" aria-label={home ? 'Work and Profiles' : 'Profiles'}>
+    {home && <a href="#work">Work</a>}
+    <ProfileLinks />
+  </nav>
+</header>

@@ -1,0 +1,31 @@
+{
+  "note": "SHA-256 prefixes of lowercase words the site must never contain: internal codenames as whole words, and two banned words anywhere inside a word. Kept as hashes so the list itself is not published.",
+  "tokens": [
+    "1248b7c394ca6689",
+    "2bdf5932925584b9",
+    "3c55c04d8248d3b7",
+    "43f35574ebfbced9",
+    "475621e77e71f2bd",
+    "4ecfad5efbc93c7e",
+    "50ab0299c6f88a48",
+    "7bcf367e22701cfe",
+    "a66d93a7976497e4",
+    "a7996bbcd2b449e7",
+    "b2973f8d23a64ec2",
+    "be400a34d67b9e02",
+    "c65b16e45be878a3",
+    "cfb378a90039f2d3",
+    "e7cba17065349052",
+    "f42130b3f114a7a8"
+  ],
+  "words": [
+    {
+      "length": 8,
+      "hash": "da25480fb483e6ce"
+    },
+    {
+      "length": 5,
+      "hash": "74bf26f6666ee8a5"
+    }
+  ]
+}

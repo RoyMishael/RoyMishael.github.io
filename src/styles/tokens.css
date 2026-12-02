@@ -1,0 +1,15 @@
+/* The palette: Harbor with Atelier's purple. Seven colors and nothing else; every other color name in the CSS is a role
+   that points at one of these. Roles: paper for the page and surfaces; ink for text and lines; ink-2 for secondary
+   text, construction lines and Waiting; accent for the new version, the image crate and links; accent-2 for Healthy
+   and running pods; signal only for held or failed states; accent-3 only for the command names in the hero's terminal
+   lines and the hero's Promotion Gate name, always on paper. Accent-2 and signal are never text, and no text sits on
+   them. */
+:root {
+  --paper: #f3f7fc;
+  --ink: #1c1923;
+  --ink-2: #5a5564;
+  --accent: #7c5ec2;
+  --accent-2: #039694;
+  --signal: #d64b30;
+  --accent-3: #0c66b7;
+}

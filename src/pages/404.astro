@@ -1,0 +1,18 @@
+---
+// The page GitHub Pages serves for an address that does not exist: one line and a way home.
+import Base from '../layouts/Base.astro';
+import Masthead from '../components/Masthead.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../lib/site';
+---
+<Base title={`Page Not Found, ${site.name}`} description="There is no page at this address." symbols={[]} canonical={false}>
+  <Masthead />
+  <main id="content" class="page">
+    <section class="case-head" aria-labelledby="missing-title">
+      <h1 class="case-title" id="missing-title">Page Not Found</h1>
+      <p class="lede missing-line">There is no page at this address.</p>
+      <p class="missing-home"><a class="link cta" href="/">Back to the Home Page</a></p>
+    </section>
+  </main>
+  <Footer />
+</Base>

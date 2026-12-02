@@ -1,0 +1,25 @@
+---
+// One block in the work index: the drawing, the title, the one-line summary and the tag. A playable block runs its
+// drawing once on hover, focus, a tap on the drawing or Play Preview; a coming-soon block keeps a still drawing.
+// Only an entry with its own page links its title.
+import { illustrations } from './illustrations';
+import { hasPage, hrefOf, tagOf, type WorkEntry } from '../lib/work';
+
+interface Props {
+  entry: WorkEntry;
+}
+
+const { entry } = Astro.props;
+const { title, summary, status, illustration } = entry.data;
+const Art = illustrations[illustration];
+const playable = status !== 'coming-soon';
+---
+<li class:list={['entry', { 'entry--soon': !playable }]} id={entry.id} data-entry={playable ? '' : undefined}>
+  <div class="entry-art" aria-hidden="true"><Art /></div>
+  <div class="entry-text">
+    <h3 class="entry-title">{hasPage(entry) ? <a href={hrefOf(entry)}>{title}</a> : title}</h3>
+    {summary && <p class="entry-line">{summary}</p>}
+    {/* Each Play Preview's aria-label adds its piece's title after the visible words, so no two buttons share one name. */}
+    <p class="entry-meta"><span class="entry-kind">{tagOf(entry)}</span>{playable && <button class="preview js-only" type="button" data-preview aria-label={`Play Preview: ${title}`}><span class="preview-icon"><svg aria-hidden="true"><use href="#i-play" /></svg></span>Play Preview</button>}</p>
+  </div>
+</li>

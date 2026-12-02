@@ -1,0 +1,15 @@
+---
+// The footer: on the home page a line about Roy's work before Microsoft, then the profile links on every page.
+import ProfileLinks from './ProfileLinks.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  before?: boolean;
+}
+
+const { before = false } = Astro.props;
+---
+<footer class="page foot">
+  {before && <p class="before">{site.before}</p>}
+  <p class="foot-links"><ProfileLinks /></p>
+</footer>

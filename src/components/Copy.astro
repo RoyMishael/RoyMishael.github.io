@@ -1,0 +1,11 @@
+---
+// A line of copy. Text in square brackets is a placeholder, set quietly with its brackets (see .tbc in base.css).
+import { splitPlaceholders } from '../lib/placeholders';
+
+interface Props {
+  text: string;
+}
+
+const parts = splitPlaceholders(Astro.props.text);
+---
+{parts.map((part) => (part.placeholder ? <span class="tbc"><span class="br">[</span>{part.text}<span class="br">]</span></span> : part.text))}

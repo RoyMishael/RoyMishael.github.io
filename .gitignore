@@ -1,0 +1,12 @@
+# Build output and dependencies
+dist/
+node_modules/
+.astro/
+
+# Local files
+*.local
+.DS_Store
+
+# Third-party reference screenshots (never publish)
+references/desktop/
+references/mobile/

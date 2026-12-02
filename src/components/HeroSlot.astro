@@ -1,0 +1,21 @@
+---
+// The hero slot. It holds one hero component as an island, following the mount contract in DESIGN.md: the component's
+// markup is one <section class="hero" data-hero="NAME"> passed as this slot's children, its CSS is scoped under
+// [data-hero="NAME"], and its classic script registers window.HeroLab[NAME] with mount(root), which returns a handle
+// with unmount() and may add pause(). The island mounts the section once that script has run, unmounts it on
+// teardown and calls pause() when a work drawing starts, so only one drawing moves at a time.
+// With no hero set the slot stays empty and keeps the height of the approved drawing (see lead.css).
+interface Props {
+  /** The component NAME, for example flow. */
+  name?: string;
+  /** URL of the component's classic script. */
+  script?: string;
+}
+
+const { name, script } = Astro.props;
+---
+<hero-island class="hero-slot" id="hero-slot" data-hero-name={name} data-state={name ? 'loading' : 'empty'}><slot /></hero-island>
+{name && script && <script is:inline src={script} defer></script>}
+<script>
+  import '../scripts/hero-island.js';
+</script>

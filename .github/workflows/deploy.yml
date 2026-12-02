@@ -1,0 +1,42 @@
+# Publishes the site on GitHub Pages. Every push to main, and a run started by hand, installs the locked packages from
+# the public registry, runs npm run qa (the type check, the build and every check) and uploads dist/ only when all of
+# it passes. Each job gets only the permissions it needs, and one deployment runs at a time.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Install, check, build and upload the site
+        uses: withastro/action@v6
+        with:
+          build-cmd: npm run qa
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

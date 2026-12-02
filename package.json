@@ -1,0 +1,32 @@
+{
+  "name": "roymishael-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "validate": "html-validate \"dist/**/*.html\"",
+    "qa:links": "node scripts/check-links.mjs",
+    "qa:content": "node scripts/check-content.mjs",
+    "qa:agents": "node scripts/check-agents.mjs",
+    "qa:weight": "node scripts/page-weight.mjs",
+    "qa": "npm run check && npm run build && npm run validate && npm run qa:links && npm run qa:content && npm run qa:agents && npm run qa:weight",
+    "serve": "node scripts/serve.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "hero:swap": "node scripts/hero-swap.mjs",
+    "lockfile": "node scripts/public-lockfile.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "html-validate": "^11.21.1",
+    "rehype-raw": "^7.0.0"
+  }
+}

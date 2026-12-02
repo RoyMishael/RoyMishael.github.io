@@ -1,0 +1,141 @@
+/* Hero flow, NAME flow. Every selector is scoped to the component root; colors come only from the palette tokens
+   and fonts from the page's font variables, and accent-3 and each font variable have a fallback. */
+
+[data-hero="flow"] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  container-type: inline-size;
+  color: var(--ink);
+  font-family: var(--font-text, 'Archivo', system-ui, sans-serif);
+  font-stretch: 100%;
+}
+[data-hero="flow"][hidden], [data-hero="flow"] [hidden] { display: none !important; }
+[data-hero="flow"] .hf-vh {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+[data-hero="flow"] .hf-fig { margin: 0; min-width: 0; }
+
+/* Caption, path choice and transport: each keeps its largest size, so nothing moves when they change. */
+[data-hero="flow"] .hf-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+[data-hero="flow"] .hf-caption { flex: 1 1 24rem; max-width: 40rem; margin: 0 auto 0 0; font-size: 1.0625rem; font-weight: 500; line-height: 1.45; }
+[data-hero="flow"] .hf-capbox { display: grid; }
+[data-hero="flow"] .hf-tpw { display: inline-grid; }
+[data-hero="flow"] .hf-capbox > span, [data-hero="flow"] .hf-tpw > span { grid-area: 1 / 1; }
+[data-hero="flow"] .hf-size { visibility: hidden; }
+[data-hero="flow"] .hf-pick { display: inline-flex; }
+[data-hero="flow"] .hf-pk, [data-hero="flow"] .hf-tp {
+  min-height: 2.75rem;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-family: var(--font-label, 'Archivo', system-ui, sans-serif);
+  font-weight: 650;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform .16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+[data-hero="flow"] .hf-pk { padding: .5rem 1rem; border-radius: 999px 0 0 999px; font-size: .9375rem; }
+[data-hero="flow"] .hf-pk + .hf-pk { margin-left: -1.5px; border-radius: 0 999px 999px 0; }
+[data-hero="flow"] .hf-tp { display: inline-flex; align-items: center; gap: .5em; padding: .5rem 1.05rem .5rem .9rem; border-radius: 999px; font-size: 1rem; }
+[data-hero="flow"] .hf-tp svg { flex: none; width: 1rem; height: 1rem; }
+[data-hero="flow"] .hf-tp [data-i] { display: none; }
+[data-hero="flow"] .hf-tp[data-icon="pause"] [data-i="pause"],
+[data-hero="flow"] .hf-tp[data-icon="play"] [data-i="play"],
+[data-hero="flow"] .hf-tp[data-icon="replay"] [data-i="replay"] { display: inline; }
+[data-hero="flow"] .hf-pk[aria-pressed="true"], [data-hero="flow"] .hf-tp:hover { background: var(--ink); color: var(--paper); }
+[data-hero="flow"] .hf-pk[aria-pressed="false"]:hover { text-decoration: underline; text-underline-offset: .2em; }
+[data-hero="flow"] .hf-pk:active, [data-hero="flow"] .hf-tp:active { transform: scale(.96); }
+[data-hero="flow"] .hf-pk:focus-visible, [data-hero="flow"] .hf-tp:focus-visible { position: relative; z-index: 1; outline: 2px solid var(--accent); outline-offset: 3px; }
+[data-hero="flow"][data-run="still"] .hf-tp { display: none; }
+
+/* The drawing: wide from 1220 px of hero width, middle from 760 px, tall below. */
+[data-hero="flow"] .hf-stage { margin-top: 1rem; }
+[data-hero="flow"] .hf-svg { display: block; width: 100%; height: auto; margin: 0 auto; overflow: visible; }
+[data-hero="flow"] .hf-w { max-width: 1305px; }
+[data-hero="flow"] .hf-m { max-width: 960px; }
+[data-hero="flow"] .hf-t { max-width: 430px; }
+[data-hero="flow"] .hf-svg text { font-family: var(--font-label, 'Archivo', system-ui, sans-serif); font-stretch: 100%; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+[data-hero="flow"] .hf-svg .hf-name { fill: var(--ink); font-weight: 650; }
+[data-hero="flow"] .hf-svg .hf-title { fill: var(--ink); font-weight: 700; }
+[data-hero="flow"] .hf-svg .hf-label { fill: var(--ink); font-weight: 600; }
+[data-hero="flow"] .hf-svg .hf-cap { fill: var(--ink-2); font-weight: 500; }
+[data-hero="flow"] .hf-svg .hf-mono { fill: var(--ink); font-family: var(--font-mono, ui-monospace, 'SF Mono', Menlo, Consolas, monospace); font-weight: 500; }
+[data-hero="flow"] .hf-svg .hf-dim { fill: var(--ink-2); }
+[data-hero="flow"] .hf-svg .hf-cmd { fill: var(--accent-3, #0c66b7); }
+[data-hero="flow"] .hf-w .hf-cap, [data-hero="flow"] .hf-w .hf-mono, [data-hero="flow"] .hf-w .hf-label { font-size: 15px; }
+[data-hero="flow"] .hf-w .hf-name, [data-hero="flow"] .hf-w .hf-title { font-size: 16px; }
+[data-hero="flow"] .hf-m .hf-cap, [data-hero="flow"] .hf-m .hf-mono, [data-hero="flow"] .hf-m .hf-label { font-size: 17.8px; }
+[data-hero="flow"] .hf-m .hf-name, [data-hero="flow"] .hf-m .hf-title { font-size: 18.8px; }
+[data-hero="flow"] .hf-t .hf-cap, [data-hero="flow"] .hf-t .hf-mono, [data-hero="flow"] .hf-t .hf-label { font-size: 18.1px; }
+[data-hero="flow"] .hf-t .hf-name, [data-hero="flow"] .hf-t .hf-title { font-size: 19.1px; }
+
+/* Roles: ink for the release line, outlines and words; ink-2 for ACR traffic, captions, waiting and 1.4.1; accent for
+   1.4.2 and the outline that follows it; accent-2 for passed; signal only for Held and a failed check; accent-3, a
+   blue, only for the command names in the terminal. */
+[data-hero="flow"] .hf-line, [data-hero="flow"] .hf-head { fill: none; stroke: var(--ink); stroke-width: 2.5px; stroke-linecap: round; stroke-linejoin: round; }
+[data-hero="flow"] .hf-teal { fill: none; stroke: var(--accent-2); stroke-width: 2.7px; stroke-linecap: round; stroke-linejoin: round; }
+[data-hero="flow"] .hf-run { fill: none; stroke: var(--accent); stroke-width: 3.6px; stroke-linecap: round; }
+[data-hero="flow"] .hf-halo { fill: none; stroke: var(--accent); stroke-width: 2px; stroke-linejoin: round; }
+[data-hero="flow"] .hf-link { fill: none; stroke: var(--ink-2); stroke-width: 1.6px; stroke-dasharray: 7 6; }
+[data-hero="flow"] .hf-link-head, [data-hero="flow"] .hf-branch, [data-hero="flow"] .hf-branch-head { fill: none; stroke: var(--ink-2); stroke-width: 1.6px; stroke-linecap: round; stroke-linejoin: round; }
+[data-hero="flow"] .hf-mk { fill: none; stroke: var(--ink); stroke-width: 10px; stroke-linecap: round; stroke-linejoin: round; }
+[data-hero="flow"] .hf-thin, [data-hero="flow"] .hf-thin-head, [data-hero="flow"] .hf-brace { fill: none; stroke: var(--ink); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; }
+[data-hero="flow"] .hf-box, [data-hero="flow"] .hf-term { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5px; }
+[data-hero="flow"] .hf-pfill { fill: var(--paper); }
+[data-hero="flow"] .hf-pframe { fill: none; stroke: var(--ink); stroke-width: 1.6px; stroke-linejoin: round; }
+[data-hero="flow"] .hf-solid, [data-hero="flow"] .hf-arm { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4px; stroke-linejoin: round; }
+[data-hero="flow"] .hf-new-solid { fill: var(--paper); stroke: var(--accent); stroke-width: 1.4px; stroke-linejoin: round; }
+[data-hero="flow"] .hf-edge, [data-hero="flow"] .hf-arm-line { fill: none; stroke: var(--ink); stroke-width: 1.2px; stroke-linejoin: round; }
+[data-hero="flow"] .hf-detail { fill: none; stroke: var(--ink-2); stroke-width: 1.2px; }
+[data-hero="flow"] .hf-dot { fill: var(--ink); }
+[data-hero="flow"] .hf-cloud-line { fill: var(--paper); stroke: var(--ink); stroke-width: 1.7px; stroke-linejoin: round; }
+[data-hero="flow"] .hf-new { fill: var(--paper); stroke: var(--accent); stroke-width: 1.6px; stroke-linejoin: round; }
+[data-hero="flow"] .hf-new-line { fill: none; stroke: var(--accent); stroke-width: 1.3px; stroke-linecap: round; }
+[data-hero="flow"] .hf-pod { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.5px; }
+[data-hero="flow"] .hf-pod-new { fill: var(--paper); stroke: var(--accent); stroke-width: 2px; }
+[data-hero="flow"] .hf-okr { fill: none; stroke: var(--accent-2); stroke-width: 2.4px; stroke-linejoin: round; }
+[data-hero="flow"] .hf-tick { fill: none; stroke: var(--accent-2); stroke-width: 2.6px; stroke-linecap: round; stroke-linejoin: round; }
+[data-hero="flow"] .hf-badr { fill: none; stroke: var(--signal); stroke-width: 2.4px; stroke-linejoin: round; }
+[data-hero="flow"] .hf-cross { fill: none; stroke: var(--signal); stroke-width: 2.6px; stroke-linecap: round; }
+[data-hero="flow"] .hf-wait-ring { fill: var(--paper); stroke: var(--ink-2); stroke-width: 2px; }
+[data-hero="flow"] .hf-wait-glass { fill: none; stroke: var(--ink-2); stroke-width: 1.6px; stroke-linejoin: round; }
+[data-hero="flow"] .hf-held { fill: var(--signal); }
+[data-hero="flow"] .hf-held-bar { fill: var(--paper); }
+[data-hero="flow"] .hf-pole { fill: none; stroke: var(--ink); stroke-width: 2.2px; stroke-linecap: round; }
+[data-hero="flow"] .hf-flag { fill: var(--accent-2); }
+[data-hero="flow"] .hf-flag-wait { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.5px; stroke-linejoin: round; }
+[data-hero="flow"] .hf-term-line { fill: none; stroke: var(--ink-2); stroke-width: 1px; }
+[data-hero="flow"] .hf-term-dot { fill: var(--ink-2); }
+
+/* On Healthy, Held is only the path not taken: it is drawn in ink-2 and keeps signal for Check Fails. */
+[data-hero="flow"][data-out="healthy"] .hf-held { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.6px; stroke-linejoin: round; }
+[data-hero="flow"][data-out="healthy"] .hf-held-bar { fill: var(--ink-2); }
+[data-hero="flow"][data-out="healthy"] [data-part="held"] .hf-pole { stroke: var(--ink-2); }
+[data-hero="flow"][data-out="healthy"] [data-part="held"] .hf-name { fill: var(--ink-2); }
+/* Held says the rule on Healthy and the result on Check Fails, in the same place. */
+[data-hero="flow"][data-out="healthy"] .hf-if-x, [data-hero="flow"][data-out="failed"] .hf-if-ok { visibility: hidden; }
+/* The Promotion Gate decides the run, so its name is set apart in accent-3 at 750. */
+[data-hero="flow"] [data-part="promotion-gate"] .hf-name { fill: var(--accent-3, #0c66b7); font-weight: 750; }
+
+@container (max-width: 40rem) {
+  [data-hero="flow"] .hf-bar { gap: .6rem .75rem; }
+  [data-hero="flow"] .hf-caption { flex-basis: 100%; }
+  [data-hero="flow"] .hf-pk { padding: .5rem .8rem; font-size: .875rem; }
+  [data-hero="flow"] .hf-stage { margin-top: .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-hero="flow"] .hf-pk, [data-hero="flow"] .hf-tp { transition: none; }
+}

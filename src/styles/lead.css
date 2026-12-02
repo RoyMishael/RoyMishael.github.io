@@ -1,0 +1,35 @@
+/* The first screen: who Roy is, then the hero across the full width, at its own proportions. */
+@media (min-width: 72em) {
+  .lead { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; margin-block-start: 1.25rem; }
+  .intro { padding-block-start: 0; max-width: 54rem; }
+}
+
+/* The hero slot: an island that holds one hero component and takes its height from it. On a narrow phone it reaches
+   into the page margins, so the hero is at least 302 px wide, where the tall drawing keeps every word at 14 px or
+   more, and stays 9 px or more from the edges of the screen. From a 342 px wide screen the page has that room. */
+.hero-slot { display: block; min-width: 0; margin-inline: min(0px, (100% - min(302px, 100vw - 18px)) / 2); }
+
+/* Until the hero lands, the empty slot keeps the height of the approved drawing: 547px in a 390px wide window and
+   379px at 1440px, as measured on the f-merged page, with a straight line between. */
+.hero-slot[data-state='empty'] { min-height: clamp(379px, calc(609.4px - 16vw), 547px); }
+
+/* Until the hero mounts, its markup keeps the room the mounted hero takes, so nothing below it moves when it mounts.
+   The server renders the markup the component writes when it mounts, with the path choice, the transport and the
+   stage hidden. Mounting needs scripts, so this waits for the js class; without scripts the hero shows its caption
+   and its text alternative. While it loads, the controls keep their places unseen (not the transport under reduced
+   motion, where the hero shows its still and has none), and the empty stage keeps the box of the drawing the
+   component will pick from its own width: tall below 760 px, middle from 760 px and wide from 1220 px, each as wide
+   as the hero up to its own limit. The component picks by its root's clientWidth, which is rounded, so the queries
+   switch half a pixel earlier. npm run hero:swap checks these sizes against each new build of the hero. */
+.js .hero-slot[data-state='loading'] [data-hero='flow'] :is(.hf-pick, .hf-tp)[hidden] { display: inline-flex !important; visibility: hidden; }
+.js .hero-slot[data-state='loading'] [data-hero='flow'] .hf-stage[hidden] { display: block !important; visibility: hidden; }
+.js .hero-slot[data-state='loading'] [data-hero='flow'] .hf-stage[hidden]::before { content: ''; display: block; width: 100%; max-width: 430px; margin: 0 auto; aspect-ratio: 390 / 1086; }
+@container (min-width: 759.5px) {
+  .js .hero-slot[data-state='loading'] [data-hero='flow'] .hf-stage[hidden]::before { max-width: 960px; aspect-ratio: 960 / 560; }
+}
+@container (min-width: 1219.5px) {
+  .js .hero-slot[data-state='loading'] [data-hero='flow'] .hf-stage[hidden]::before { max-width: 1305px; aspect-ratio: 1305 / 520; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .hero-slot[data-state='loading'] [data-hero='flow'] .hf-tp[hidden] { display: none !important; }
+}

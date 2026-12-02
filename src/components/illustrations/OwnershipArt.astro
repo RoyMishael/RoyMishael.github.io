@@ -1,0 +1,25 @@
+---
+// The drawing for "Rolling Back From Argo CD to Helm With One Flag". Argo CD turns once and lets go while the pods keep
+// running. Helm's install stops at the objects already there (invalid ownership metadata), then with --take-ownership
+// Helm adopts the same objects. The still is the outcome: Helm owns the component, still running.
+---
+<svg class='art' viewBox='0 0 320 200' focusable='false'>
+  <g class='g-spin'><path class='a-sync' transform='translate(-126 -60)' d='M174.5 92A16 16 0 0 0 146 90M145.5 108A16 16 0 0 0 174 110M146 82v8h8M174 118v-8h-8'/></g>
+  <text class='a-lbl' x='60' y='46'>Argo CD</text>
+  <path class='a-line g-argo' d='M134 40H178M173 35l5 5-5 5'/>
+  <rect class='a-soft' x='188' y='12' width='120' height='148' rx='12'/>
+  <rect class='a-lit g-own' x='188' y='12' width='120' height='148' rx='12'/>
+  <text class='a-strong' x='248' y='48' text-anchor='middle'>Component</text>
+  <rect class='a-ok' x='202' y='70' width='24' height='24' rx='5'/>
+  <rect class='a-ok' x='236' y='70' width='24' height='24' rx='5'/>
+  <rect class='a-ok' x='270' y='70' width='24' height='24' rx='5'/>
+  <circle class='a-ok' cx='212' cy='127' r='10'/><path class='a-okt' d='M207 127.5l3.2 3.2 6.3-6.8'/>
+  <text class='a-strong' x='228' y='133'>Running</text>
+  <g class='g-helm'><rect class='a-soft' x='14' y='104' width='104' height='40' rx='10'/><text class='a-strong' x='66' y='130' text-anchor='middle'>Helm</text></g>
+  <g class='g-owner'><rect class='a-v2' x='14' y='104' width='104' height='40' rx='10'/><text class='a-v2t' x='66' y='130' text-anchor='middle'>Helm</text></g>
+  <path class='a-line g-try' d='M126 124H148M143 119l5 5-5 5'/>
+  <g class='g-fail'><circle class='a-bad' cx='166' cy='124' r='11'/><path class='a-badt' d='M161.5 119.5l9 9M170.5 119.5l-9 9'/></g>
+  <path class='a-line a-own g-adopt' d='M126 124H178M173 119l5 5-5 5'/>
+  <text class='a-lbl g-err' x='14' y='186'>Invalid Ownership Metadata</text>
+  <text class='a-code g-flag' x='14' y='186'>--take-ownership</text>
+</svg>

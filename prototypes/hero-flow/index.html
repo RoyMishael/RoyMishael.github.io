@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang='en' data-palette='harbor'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Hero Flow</title>
+<link rel='preload' href='assets/fonts/archivo-latin-wght400-800-wdth100-112.woff2' as='font' type='font/woff2' crossorigin>
+<style>
+  /* The page around the component: the Archivo font, palette v4 with accent-3, the terminal's blue, and the page margins, so the hero gets
+     the same width as on the homepage (1305 px at a 1440 px window).
+     On narrow phones the margins give way so the hero keeps the 302 px its phone drawing needs for 14 px words. */
+  @font-face { font-family: 'Archivo'; src: url('assets/fonts/archivo-latin-wght400-800-wdth100-112.woff2') format('woff2'); font-weight: 400 800; font-stretch: 100% 112%; font-display: swap; }
+  [data-palette='harbor'] { --paper: #f3f7fc; --ink: #1c1923; --ink-2: #5a5564; --accent: #7c5ec2; --accent-2: #039694; --accent-3: #0c66b7; --signal: #d64b30; }
+  :root { --font-text: 'Archivo', system-ui, sans-serif; --font-label: 'Archivo', system-ui, sans-serif; --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; --margin: clamp(1.25rem, 0.4167rem + 3.704vw, 3.75rem); }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-text); }
+  .page { max-width: 85rem; margin: 0 auto; padding: 2rem clamp(1px, (100% - 302px) / 2, var(--margin)) 4rem; }
+  .page > h1 { margin: 0 0 1.5rem; font-size: 1.5rem; }
+</style>
+<link rel='stylesheet' href='assets/hero-flow.css'>
+</head>
+<body>
+<main class='page'>
+<h1>Hero Flow</h1>
+<section class='hero' data-hero='flow' aria-labelledby='hero-flow-title'>
+  <h2 id='hero-flow-title'>A Release, From Git Push to Production</h2>
+  <p>A push builds image and chart 1.4.2. Staging pulls and rolls it out, and Production follows once every check passes.</p>
+</section>
+</main>
+<script src='assets/hero-flow.js'></script>
+<script>
+  window.__flow = window.HeroLab.flow.mount(document.querySelector('[data-hero="flow"]'));
+</script>
+</body>
+</html>

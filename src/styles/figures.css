@@ -1,0 +1,432 @@
+/* Plates and the promotion gate figure on the case study. */
+
+.plate-art {
+  --plate: var(--bg-secondary);
+  padding: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+  background: var(--plate);
+}
+
+.plate figcaption {
+  max-width: 60ch;
+  margin-block-start: var(--space-3);
+  font-family: var(--font-label);
+  font-size: var(--step-caption);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+
+.plate figcaption b {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* Promotion gate. Time runs left to right; in a narrow plate it runs downward. */
+.gate {
+  container: gate / inline-size;
+  --line: var(--fg-secondary);
+  --text: var(--fg);
+  --mute: var(--fg-muted);
+  --go: var(--accent);
+  --go-text: var(--accent-text);
+  font-family: var(--font-label);
+  font-size: var(--step-ui);
+  line-height: 1.3;
+}
+
+.gate-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(7rem, 9.5rem) minmax(0, 1fr);
+  grid-template-rows: auto repeat(3, minmax(4.5rem, auto)) auto;
+  column-gap: clamp(1rem, 3cqi, 2.5rem);
+}
+
+.lane { display: contents; }
+.lane--1 > * { grid-row: 2; }
+.lane--2 > * { grid-row: 3; }
+.lane--3 > * { grid-row: 4; }
+
+.lane-name {
+  grid-column: 1;
+  align-self: center;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.track {
+  grid-column: 2;
+  position: relative;
+}
+
+.track > * { position: absolute; }
+
+.gate-label {
+  padding-inline: 0.2rem;
+  background: var(--plate);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+.outcome {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  align-self: center;
+  justify-self: start;
+  margin-inline-start: calc(var(--at) + 1.25rem);
+  padding-inline: 0.25rem;
+  background: var(--plate);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.outcome--end {
+  justify-self: end;
+  align-self: start;
+  margin: 0.55rem 0 0;
+  color: var(--go-text);
+}
+
+.outcome--go { color: var(--go-text); }
+
+.gate-head {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  height: 1.75rem;
+}
+
+.gate-head .gate-label {
+  position: absolute;
+  top: 0;
+  z-index: 1;
+}
+
+.gate-head-start { left: 0; transform: translateX(-0.2rem); }
+.gate-head-deadline { left: var(--deadline); transform: translateX(-50%); }
+
+.gate-deadline {
+  grid-column: 2;
+  grid-row: 1 / 6;
+  position: relative;
+  pointer-events: none;
+}
+
+.gate-deadline::before {
+  content: "";
+  position: absolute;
+  left: var(--deadline);
+  top: 1.75rem;
+  bottom: 1.25rem;
+  width: 1.5px;
+  background: repeating-linear-gradient(180deg, var(--mute) 0 5px, transparent 5px 10px);
+  transform: translateX(-50%);
+}
+
+.gate-deadline-label { display: none; }
+
+.gate-axis {
+  grid-column: 2;
+  grid-row: 5;
+  position: relative;
+  height: 2.25rem;
+}
+
+.gate-axis::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.75rem;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.gate-axis .gate-label {
+  position: absolute;
+  right: 0;
+  top: 1rem;
+}
+
+.start {
+  left: 0;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--line);
+  transform: translate(-50%, -50%);
+}
+
+.seg {
+  left: var(--from);
+  top: 50%;
+  width: calc(var(--to) - var(--from));
+  height: 1.5px;
+  background: var(--line);
+  transform: translateY(-50%);
+}
+
+.seg--wait { background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 11px); }
+.seg--link { height: 1px; background: var(--mute); }
+
+.seg--go {
+  height: 2.5px;
+  background: var(--go);
+}
+
+.seg--go::after {
+  content: "";
+  position: absolute;
+  right: 1px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-top: 2.5px solid var(--go);
+  border-right: 2.5px solid var(--go);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.tick {
+  left: var(--at);
+  top: calc(50% - 13px);
+  width: 2px;
+  height: 9px;
+  background: var(--line);
+  transform: translateX(-50%);
+}
+
+.stop {
+  left: var(--at);
+  top: 50%;
+  width: 3px;
+  height: 24px;
+  background: var(--text);
+  transform: translate(-50%, -50%);
+}
+
+.decide {
+  left: var(--at);
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--go);
+  transform: translate(-50%, -50%);
+}
+
+.fail {
+  left: var(--at);
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+}
+
+.fail::before,
+.fail::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 2px;
+  background: var(--text);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.fail::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+.tag {
+  left: var(--at);
+  top: 50%;
+  width: 28px;
+  height: 16px;
+  overflow: visible;
+  color: var(--text);
+  transform: translate(-50%, -50%);
+}
+
+.track-label {
+  left: var(--at);
+  bottom: calc(50% + 16px);
+  z-index: 1;
+}
+
+.track-label--center { transform: translateX(-50%); }
+
+/* Interactive gate: hover or focus a case to follow it; the other cases recede but stay above 3:1. */
+.gate[data-active] .lane:not(.is-active) {
+  --line: var(--border-strong);
+  --text: var(--fg-muted);
+  --go: var(--border-strong);
+  --go-text: var(--fg-muted);
+}
+
+.lane-name,
+.outcome,
+.gate-label { transition: color var(--dur-ui) var(--ease-out); }
+
+.start,
+.seg,
+.tick,
+.stop,
+.decide,
+.fail::before,
+.fail::after { transition: background-color var(--dur-ui) var(--ease-out); }
+
+.seg--go::after { transition: border-color var(--dur-ui) var(--ease-out); }
+
+.gate.is-instant *,
+.gate.is-instant *::before,
+.gate.is-instant *::after { transition: none; }
+
+.lane-button {
+  justify-self: start;
+  padding: var(--space-2) 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--border-strong);
+}
+
+.lane-button[aria-pressed="true"] {
+  text-decoration-style: solid;
+  text-decoration-color: var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lane-button:hover { text-decoration-color: var(--accent); }
+}
+
+.gate-explain {
+  max-width: 46rem;
+  margin-block-start: var(--space-6);
+}
+
+.js .gate-explain { min-height: calc(3 * 1.65em); }
+.gate-explain p + p { margin-block-start: var(--space-3); }
+.gate-explain b { font-weight: 600; }
+
+@container gate (max-width: 50rem) {
+  .gate-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto 16rem;
+    column-gap: 0.75rem;
+    row-gap: 0.75rem;
+  }
+  .gate-head,
+  .gate-axis { display: none; }
+  .gate-deadline {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .gate-deadline::before {
+    left: 0;
+    right: 0;
+    top: var(--deadline);
+    bottom: auto;
+    width: auto;
+    height: 1.5px;
+    background: repeating-linear-gradient(90deg, var(--mute) 0 5px, transparent 5px 10px);
+    transform: translateY(-50%);
+  }
+  .gate-deadline-label {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: var(--deadline);
+    transform: translateY(calc(-100% - 0.3rem));
+  }
+  .lane--1 > * { grid-column: 1; }
+  .lane--2 > * { grid-column: 2; }
+  .lane--3 > * { grid-column: 3; }
+  .lane-name {
+    grid-row: 1;
+    align-self: end;
+    justify-self: center;
+    text-align: center;
+  }
+  .track { grid-row: 2; }
+  /* Each outcome sits just below its marker on the downward time axis, so a withdrawn tag reads before the deadline and a stop at it. */
+  .outcome,
+  .outcome--end {
+    grid-row: 2;
+    align-self: start;
+    justify-self: center;
+    top: var(--at);
+    margin: 0.85rem 0 0;
+    text-align: center;
+  }
+  .outcome--go {
+    top: 0;
+    margin-block-start: calc(var(--y) * 16rem + 0.75rem);
+  }
+  .start { left: 50%; top: 0; }
+  .seg {
+    left: 50%;
+    top: var(--from);
+    width: 1.5px;
+    height: calc(var(--to) - var(--from));
+    transform: translateX(-50%);
+  }
+  .seg--wait { background: repeating-linear-gradient(180deg, var(--line) 0 6px, transparent 6px 11px); }
+  .seg--link { width: 1px; }
+  .seg--go { width: 2.5px; }
+  .seg--go::after {
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: 1px;
+    transform: translateX(-50%) rotate(135deg);
+  }
+  .tick {
+    left: calc(50% + 4px);
+    top: var(--at);
+    width: 9px;
+    height: 2px;
+    transform: translateY(-50%);
+  }
+  .stop {
+    left: 50%;
+    top: var(--at);
+    width: 24px;
+    height: 3px;
+  }
+  .fail,
+  .tag,
+  .decide { left: 50%; top: var(--at); }
+  .track-label { display: none; }
+}
+
+/* Forced colors: draw the gate in system colors so no line disappears. */
+@media (forced-colors: active) {
+  .gate {
+    forced-color-adjust: none;
+    --plate: Canvas;
+    --line: CanvasText;
+    --text: CanvasText;
+    --mute: CanvasText;
+    --go: CanvasText;
+    --go-text: CanvasText;
+    color: CanvasText;
+    background: Canvas;
+  }
+  .gate[data-active] .lane:not(.is-active) {
+    --line: GrayText;
+    --text: GrayText;
+    --go: GrayText;
+    --go-text: GrayText;
+  }
+  .gate-axis::before { background: CanvasText; }
+  .lane-button { text-decoration-color: CanvasText; }
+  .lane-button[aria-pressed="true"] { text-decoration-color: CanvasText; }
+  .gate :focus-visible { outline-color: Highlight; }
+}

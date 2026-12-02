@@ -1,0 +1,68 @@
+---
+// A work page: one per work entry that has a Markdown body. The body is laid out by src/lib/rehype-article.mjs.
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Masthead from '../../components/Masthead.astro';
+import Footer from '../../components/Footer.astro';
+import Copy from '../../components/Copy.astro';
+import { getWork, hasPage, hrefOf, type WorkEntry } from '../../lib/work';
+import { site } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const entries = await getWork();
+  return entries.filter(hasPage).map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, next: entries[entries.indexOf(entry) + 1] },
+  }));
+}
+
+interface Props {
+  entry: WorkEntry;
+  next?: WorkEntry;
+}
+
+const { entry, next } = Astro.props;
+const { title, lede, summary, meta = [] } = entry.data;
+const { Content } = await render(entry);
+---
+<Base
+  title={`${title}, ${site.name}`}
+  description={lede ?? summary ?? site.description}
+  symbols={['tag-withdrawn', 'mark-promote', 'mark-stop']}
+  type="article"
+>
+  <Masthead />
+  <main id="content" class="page">
+    <article class="case" aria-labelledby="case-title">
+      <header class="case-head">
+        <h1 class="case-title" id="case-title">{title}</h1>
+        <div class="row case-intro">
+          <div class="side case-meta">
+            {meta.length > 0 && (
+              <dl class="meta">
+                {meta.map((item) => (
+                  <>
+                    <dt>{item.term}</dt>
+                    <dd><Copy text={item.value} /></dd>
+                  </>
+                ))}
+              </dl>
+            )}
+          </div>
+          {lede && <p class="text lede">{lede}</p>}
+        </div>
+      </header>
+      <Content />
+      <nav class="case-next row" aria-label="More Work">
+        <p class="text case-next-links">
+          {next && <a class="link cta" href={hrefOf(next)}>{hasPage(next) ? 'Next' : 'Next in the Work Index'}: {next.data.title}</a>}
+          <a class="link cta" href="/#work">All Work</a>
+        </p>
+      </nav>
+    </article>
+  </main>
+  <Footer />
+  <script>
+    import '../../scripts/gate.js';
+  </script>
+</Base>

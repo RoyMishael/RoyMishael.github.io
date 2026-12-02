@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Masthead from '../components/Masthead.astro';
+import Footer from '../components/Footer.astro';
+import HeroSlot from '../components/HeroSlot.astro';
+import FlowHero from '../components/hero/FlowHero.astro';
+import WorkEntry from '../components/WorkEntry.astro';
+import { getWork } from '../lib/work';
+import { site } from '../lib/site';
+
+const entries = await getWork();
+
+// Structured data: who Roy is and where his profiles live. No contact details or location.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.jobTitle,
+  worksFor: { '@type': 'Organization', name: site.employer },
+  url: new URL('/', Astro.site).href,
+  sameAs: [site.profiles.linkedin],
+};
+---
+<Base title={site.title} description={site.description} symbols={['i-play']} jsonLd={person}>
+  <link slot="head" rel="stylesheet" href="/hero/flow/hero-flow.css" />
+  <Masthead home />
+  <main id="content" class="page">
+    <div class="lead">
+      <section class="intro" aria-label="Who I Am">
+        <p class="role">{site.role}</p>
+        <p class="daily">{site.daily}</p>
+        <p class="tools"><span class="visually-hidden">Tools I use: </span>{site.tools}</p>
+      </section>
+      <HeroSlot name="flow" script="/hero/flow/hero-flow.js"><FlowHero /></HeroSlot>
+    </div>
+    <section class="work" id="work" aria-labelledby="work-title">
+      <h2 class="work-title" id="work-title">Work</h2>
+      <ul class="index">
+        {entries.map((entry) => <WorkEntry entry={entry} />)}
+      </ul>
+      <p class="work-note">The drawings are illustrative.</p>
+    </section>
+  </main>
+  <Footer before />
+  <script>
+    import '../scripts/work-drawings.js';
+    import '../scripts/work-link.js';
+  </script>
+</Base>

@@ -1,0 +1,62 @@
+---
+// Every page: the head, the page's SVG symbols and the skip link. All pages share one stylesheet, in this order.
+// A page adds its own tags to the head through the head slot, as the home page does with the hero's CSS.
+import type { ComponentProps } from 'astro/types';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/lead.css';
+import '../styles/figures.css';
+import '../styles/case.css';
+import Sprite from '../components/Sprite.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  symbols: ComponentProps<typeof Sprite>['symbols'];
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>;
+  /** False for a page with no address of its own, such as the 404 page: no canonical URL. */
+  canonical?: boolean;
+}
+
+const { title, description, symbols, type = 'website', jsonLd, canonical: hasAddress = true } = Astro.props;
+const canonical = hasAddress ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+// The image link previews show: the hero's desktop drawing at its Released still on paper, 1200 x 630, made with
+// qa/social-card.js (QA.md, Social Image).
+const socialImage = new URL('/og-image.png', Astro.site).href;
+const socialAlt = 'An illustrative line drawing of one release, from a git push through staging to Production.';
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={socialAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/archivo-800-112-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo-text-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <Sprite symbols={symbols} />
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <slot />
+  </body>
+</html>
