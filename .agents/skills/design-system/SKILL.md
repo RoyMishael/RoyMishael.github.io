@@ -64,6 +64,7 @@ Measured contrast, WCAG 2.2 relative luminance:
 
 - --ease-out, cubic-bezier(0.23, 1, 0.32, 1), for things that travel; --ease-spring and --ease-spring-soft for things that land.
 - 150 ms for hover, 220 ms for state changes, 280 ms for swaps and up to 1.9 s for a work drawing.
+- Hover styles only for a mouse or pen, inside (hover: hover) and (pointer: fine), the hero's included. Buttons press to 0.97 over 160 ms, drop the browser's tap highlight and keep a long press from selecting their labels.
 - Drawings animate transform and opacity only. The gate figure changes instantly for the keyboard.
 - The Work link glides to the work index on a click or tap and jumps at once from the keyboard.
 - Confetti, at the end of the home page, is the one motion only for fun: each press throws 60 to 140 pieces, by screen width, in the release's purple and teal from it across the whole page, and they land at the bottom of the page within 2.5 s.

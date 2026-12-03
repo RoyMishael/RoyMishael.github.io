@@ -40,7 +40,7 @@
 ## Size Budget
 
 - Only `prototypes/hero-flow/assets/hero-flow.js` and `prototypes/hero-flow/assets/hero-flow.css` ship. Together they must stay within 33 KiB (33,792 bytes) at `gzip -9`, and 45 KiB (46,080 bytes) is the ceiling. Roy raised the target from 30 KiB for the build with the slower pace. The demo page's font is not counted.
-- That build measures 32,861 bytes, 30,524 for the script and 2,337 for the CSS, 931 under the target. The rebuild prints the total; by hand, add up `gzip -9 -n -c <file> | wc -c` for the two files.
+- That build, with the stylesheet of 3 December 2026, measures 32,936 bytes, 30,524 for the script and 2,412 for the CSS, 856 under the target. The rebuild prints the total; by hand, add up `gzip -9 -n -c <file> | wc -c` for the two files.
 - When a change needs room, shorten comments first. The script's header comment already points to NOTES.md instead of repeating it.
 
 ## Component Contract and API

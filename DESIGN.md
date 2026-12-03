@@ -212,6 +212,8 @@ Breakpoints:
 - Easing: --ease-out, cubic-bezier(0.23, 1, 0.32, 1), for things that travel; --ease-spring and --ease-spring-soft, springs written with linear() and a cubic-bezier fallback, for things that land.
 - Durations: 150 ms for hover, 220 ms for state changes, 280 ms for swaps, up to 1.9 s for a work drawing.
 - Drawings animate transform and opacity only. The gate figure fades colors over 220 ms for the mouse and changes instantly for the keyboard.
+- Hover belongs to a mouse or pen: every :hover style, the hero's included, sits inside (hover: hover) and (pointer: fine), so a tap never leaves a hover look behind.
+- Buttons, the hero's included, press to 0.97 over 160 ms. They drop the browser's tap highlight, and a long press does not select their labels; text stays selectable.
 - The Work link glides down to the work index on a click or tap, with the browser's own smooth scroll. From the keyboard it jumps at once.
 - Confetti, at the end of the home page, is the one motion that is only for fun. Each press throws pieces in the release's two colors, purple for 1.4.2 and teal for passed, from its button across the whole page: they fan out over its full width, up to near the top of the screen, and flutter down to the bottom of the page within 2.5 s. Wider screens get more pieces, one for every 10 px of width, from 60 to 140. They stay there until the next press, which clears them first. Only transform and opacity move.
 - One centerpiece: the hero is the only thing that moves on its own. Work drawings move only when asked, one at a time. Two drawings never move at once: starting a work drawing holds a running hero, which moves again only from its own control.

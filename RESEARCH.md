@@ -1,6 +1,6 @@
 # Research
 
-Phase 1 (project discovery) and Section 3 (GitHub research) for the portfolio rebuild. Researched on 2026-11-30. Star counts and dates come from the GitHub API on that day.
+Phase 1 (project discovery) and Section 3 (GitHub research) for the portfolio rebuild. Researched on 2026-11-30. Star counts and dates come from the GitHub API on that day, except the two rows read on 3 December 2026.
 
 ## 1. Project Discovery
 
@@ -70,6 +70,8 @@ Legend for fit: High = directly useful, Ref = read for ideas only, Low = not rel
 | motiondivision/motion                | 35859       | 2026-11-30 | MIT        | Ref  | Only if CSS transitions prove insufficient                                                           |
 | radix-ui/primitives                  | 19680       | 2026-10-14 | MIT        | Ref  | Accessible primitives if interactive widgets are needed                                              |
 | withastro/astro                      | 64344       | 2026-11-30 | other      | Ref  | See ARCHITECTURE.md                                                                                  |
+| emilkowalski/skills                  | 62296       | 2026-12-02 | MIT        | High | Emil Kowalski's motion and interface standards; read 3 December 2026 (PORTFOLIO-RESEARCH.md, 9)      |
+| INSANE0777/Awwwards-mcp              | 1077        | 2026-12-02 | MIT        | Ref  | Awwwards references for agents; Awwwards blocked it on 3 December 2026 (PORTFOLIO-RESEARCH.md, 9)    |
 | rauno/craft                          | n/a         | n/a        | n/a        | n/a  | Not found (404)                                                                                      |
 
 ## 3. Limitations
@@ -97,3 +99,6 @@ Legend for fit: High = directly useful, Ref = read for ideas only, Low = not rel
 - https://github.com/motiondivision/motion
 - https://github.com/radix-ui/primitives
 - https://github.com/withastro/astro
+- https://github.com/emilkowalski/skills
+- https://github.com/INSANE0777/Awwwards-mcp
+- https://github.com/mdn/browser-compat-data

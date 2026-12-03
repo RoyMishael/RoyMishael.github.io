@@ -2,7 +2,7 @@
 
 Where the ideas behind this site, and behind its agent files, come from: what was taken, where from and where it is now. The site itself never credits these sources (DESIGN.md, Content Rules); this file is for the people and agents who work on the repository.
 
-[DESIGN.md](DESIGN.md) records what was approved and wins over everything here. The detail behind most rows is in [INSPIRATION.md](INSPIRATION.md), [PORTFOLIO-RESEARCH.md](PORTFOLIO-RESEARCH.md) and [RESEARCH.md](RESEARCH.md), written before the approval while four prototype directions were compared, so what they say about those directions is history, not the current design. Third-party screenshots were kept local and are not in the repository.
+[DESIGN.md](DESIGN.md) records what was approved and wins over everything here. The detail behind most rows is in [INSPIRATION.md](INSPIRATION.md), [PORTFOLIO-RESEARCH.md](PORTFOLIO-RESEARCH.md) and [RESEARCH.md](RESEARCH.md), written before the approval while four prototype directions were compared, so what they say about those directions is history, not the current design. Section 9 of PORTFOLIO-RESEARCH.md is a later review of the published site, from 3 December 2026. Third-party screenshots were kept local and are not in the repository.
 
 ## Design References
 
@@ -52,6 +52,9 @@ Studied from their CSS for principles only, with no captures (PORTFOLIO-RESEARCH
 | [axe-core][axe] and [Lighthouse CI][lhci]                                                                                       | Shortlisted for automated accessibility and performance checks; QA.md records which checks have run |
 | [Astro][astro]                                                                                                                  | The site generator (ARCHITECTURE.md)                                                                |
 | [developer-portfolios][dev-portfolios], [portfolio-ideas][portfolio-ideas] and [awesome-portfolio-websites][awesome-portfolios] | Discovery lists for the portfolio research                                                          |
+| [Emil Kowalski's skills][emil-skills]                                                                                           | Motion and interface standards for the review in PORTFOLIO-RESEARCH.md, section 9                   |
+| [awwwards-mcp][awwwards-mcp]                                                                                                    | Tried for award references on 3 December 2026; Awwwards blocked its requests                        |
+| [browser-compat-data][bcd]                                                                                                      | Browser support for view transitions between pages                                                  |
 
 Also investigated and not used: shadcn/ui, Magic UI's portfolio template, Motion, Radix Primitives and Style Dictionary (RESEARCH.md, section 2).
 
@@ -138,3 +141,6 @@ Read on 1 and 2 December 2026 in each tool's own documentation. They set this re
 [agy-migration]: https://antigravity.google/docs/cli/gcli-migration
 [cursor-skills]: https://docs.grok.com/build/agents-window/skills
 [cursor-rules]: https://docs.grok.com/build/agents-window/rules
+[emil-skills]: https://github.com/emilkowalski/skills
+[awwwards-mcp]: https://github.com/INSANE0777/Awwwards-mcp
+[bcd]: https://github.com/mdn/browser-compat-data

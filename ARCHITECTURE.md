@@ -19,7 +19,7 @@ How the site is built, and why. DESIGN.md is the source of truth for how it look
 ## Decisions
 
 1. Static HTML and no framework. The site's own client code is three small ES modules (the hero island, the work drawings and the gate figure), which Astro inlines into the HTML because each is small: 1,284, 661 and 1,188 bytes minified. There is no client-side router, no view transitions and no framework runtime. The hero component brings one classic script of its own (The Hero, below).
-2. One stylesheet for every page. src/layouts/Base.astro imports tokens.css, base.css, lead.css, figures.css and case.css in that order, so the cascade matches f-merged exactly. Astro bundles them into one file that every page shares and caches.
+2. One shared stylesheet, and the article styles only on article pages. src/layouts/Base.astro imports tokens.css, base.css and lead.css, which Astro bundles into one file that every page shares and caches. src/pages/work/[slug].astro adds figures.css and case.css in a file of their own after it, so an article page keeps the cascade that matches f-merged exactly, and the home page and 404 no longer load styles they never use. A temporary build on 3 December 2026 confirmed that cascade rule by rule (QA.md, Build and Static Checks).
 3. Tokens and roles. The seven colors live only in tokens.css. base.css maps roles (paper, ink, link, ok, held and the rest) onto them and the components use the roles. The seventh, accent-3, has no role: only the hero's stylesheet uses it, for its command names and its Promotion Gate name. scripts/check-content.mjs fails on any other color in the built site.
 4. Content as data. src/content.config.ts defines the work collection with a schema. The home page renders one block per entry, sorted by order, and src/pages/work/[slug].astro renders a page for each entry that has a body. Facts that are not work (the name, role, intro, tools, the line about SAP and the LinkedIn profile) live in src/lib/site.ts.
 5. Drawings as components. Each work drawing is an Astro component holding its SVG, registered by key in src/components/illustrations/index.ts. The allowed keys come from src/lib/illustrations.ts, so a wrong key in a Markdown file fails the build.
@@ -128,19 +128,20 @@ The hero is flow, a line drawing of one release on a tilted ground, from a git p
 
 ## Commands
 
-| Command            | What it does                                                                                                                     |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| npm ci             | Installs exactly what package-lock.json records; a dependency change uses npm install, then npm run lockfile                     |
-| npm run dev        | Starts the Astro dev server on 127.0.0.1:4400                                                                                    |
-| npm run build      | Builds the site into dist/                                                                                                       |
-| npm run check      | Type-checks the project with astro check                                                                                         |
-| npm run validate   | Runs html-validate on dist/                                                                                                      |
-| npm run qa:links   | Checks every internal link, anchor and asset in dist/                                                                            |
-| npm run qa:content | Checks colors, dashes, contact details, banned words, outside URLs and package sources                                           |
-| npm run qa:agents  | Checks each skill against the Agent Skills format, every link and import in the agent files, and every token color a doc repeats |
-| npm run qa:weight  | Prints the weight of each page and fails when one is over its budget                                                             |
-| npm run qa         | Runs all of the above, with a build                                                                                              |
-| npm run serve      | Serves dist/ on 127.0.0.1:4400, with the 404 page for a missing address                                                          |
-| npm run icons      | Draws the favicon set into public/ from the token values                                                                         |
-| npm run lockfile   | Points every package in package-lock.json at registry.npmjs.org after a dependency change                                        |
-| npm run hero:swap  | Brings in a new build of the hero in one step, after checking it (.agents/skills/hero-flow/references/site-swap.md)              |
+| Command            | What it does                                                                                                                      |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| npm ci             | Installs exactly what package-lock.json records; a dependency change uses npm install, then npm run lockfile                      |
+| npm run dev        | Starts the Astro dev server on 127.0.0.1:4400                                                                                     |
+| npm run build      | Builds the site into dist/                                                                                                        |
+| npm run check      | Type-checks the project with astro check                                                                                          |
+| npm run validate   | Runs html-validate on dist/                                                                                                       |
+| npm run qa:links   | Checks every internal link, anchor and asset in dist/                                                                             |
+| npm run qa:content | Checks colors, dashes, contact details, banned words, outside URLs and package sources                                            |
+| npm run qa:motion  | Checks hover, transitions, easing and keyframes against DESIGN.md (Motion), and that every class in the shared stylesheet is used |
+| npm run qa:agents  | Checks each skill against the Agent Skills format, every link and import in the agent files, and every token color a doc repeats  |
+| npm run qa:weight  | Prints the weight of each page and fails when one is over its budget                                                              |
+| npm run qa         | Runs all of the above, with a build                                                                                               |
+| npm run serve      | Serves dist/ on 127.0.0.1:4400, with the 404 page for a missing address                                                           |
+| npm run icons      | Draws the favicon set into public/ from the token values                                                                          |
+| npm run lockfile   | Points every package in package-lock.json at registry.npmjs.org after a dependency change                                         |
+| npm run hero:swap  | Brings in a new build of the hero in one step, after checking it (.agents/skills/hero-flow/references/site-swap.md)               |

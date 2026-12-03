@@ -8,15 +8,15 @@ Roy Mishael's personal site, https://roymishael.github.io: a short, illustrated 
 
 ## Read First
 
-| File                                                  | What it holds                                                                                       |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| [DESIGN.md](DESIGN.md)                                | The approved look: palette, type, layout, components, motion, accessibility and content rules       |
-| [src/styles/tokens.css](src/styles/tokens.css)        | The seven colors, the only ones the site may use                                                    |
-| [ARCHITECTURE.md](ARCHITECTURE.md)                    | Stack, decisions, project structure, the content model, the hero and every command                  |
-| [QA.md](QA.md)                                        | Every check, how to run it and the latest results                                                   |
-| [SOURCES.md](SOURCES.md)                              | Every inspiration and agent file convention: what was taken, where from, with links                 |
-| [README.md](README.md)                                | Working locally, dependencies, adding work, updating the hero and publishing                        |
-| INSPIRATION.md, PORTFOLIO-RESEARCH.md and RESEARCH.md | The research behind the design, written before the approval; DESIGN.md is current where they differ |
+| File                                                  | What it holds                                                                                                                                              |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [DESIGN.md](DESIGN.md)                                | The approved look: palette, type, layout, components, motion, accessibility and content rules                                                              |
+| [src/styles/tokens.css](src/styles/tokens.css)        | The seven colors, the only ones the site may use                                                                                                           |
+| [ARCHITECTURE.md](ARCHITECTURE.md)                    | Stack, decisions, project structure, the content model, the hero and every command                                                                         |
+| [QA.md](QA.md)                                        | Every check, how to run it and the latest results                                                                                                          |
+| [SOURCES.md](SOURCES.md)                              | Every inspiration and agent file convention: what was taken, where from, with links                                                                        |
+| [README.md](README.md)                                | Working locally, dependencies, adding work, updating the hero and publishing                                                                               |
+| INSPIRATION.md, PORTFOLIO-RESEARCH.md and RESEARCH.md | The research behind the design, written before the approval, and a later review (PORTFOLIO-RESEARCH.md, section 9); DESIGN.md is current where they differ |
 
 [DESIGN.md](DESIGN.md) is the source of truth: change it first, then the code. When a skill, a research file or this file disagrees with DESIGN.md or tokens.css, those two win; fix the stale file in the same change.
 

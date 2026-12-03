@@ -1,12 +1,11 @@
 ---
-// Every page: the head, the page's SVG symbols and the skip link. All pages share one stylesheet, in this order.
+// Every page: the head, the page's SVG symbols and the skip link. All pages share one stylesheet, in this order;
+// work pages add figures.css and case.css after it, in src/pages/work/[slug].astro.
 // A page adds its own tags to the head through the head slot, as the home page does with the hero's CSS.
 import type { ComponentProps } from 'astro/types';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/lead.css';
-import '../styles/figures.css';
-import '../styles/case.css';
 import Sprite from '../components/Sprite.astro';
 import { site } from '../lib/site';
 

@@ -2,7 +2,7 @@
 
 ## What Ships
 
-- `assets/hero-flow.js` (the component and its three drawings) and `assets/hero-flow.css` (every rule scoped under `[data-hero=flow]`): 32,861 bytes gzipped together with `gzip -9` (30,524 and 2,337), 32.1 KiB, 931 bytes under the 33 KiB target of 33,792 bytes. Roy raised the target from 30 KiB for build D, which was 2,126 bytes larger than the 30,665 of the one before, and drawing the staging pull before the pop-up added 70 bytes; the ceiling stays 45 KiB. The header comment of `hero-flow.js` points to this file instead of repeating the layouts, start rules and reduced motion. At gzip's default level, `gzip -6`, they are 33,146 bytes, 32.4 KiB. The Archivo font in `assets/fonts/`, with its license in `assets/fonts/OFL.txt`, only serves this demo page and is not counted: the site serves its own copy, so `npm run hero:swap` leaves it behind.
+- `assets/hero-flow.js` (the component and its three drawings) and `assets/hero-flow.css` (every rule scoped under `[data-hero=flow]`): 32,936 bytes gzipped together with `gzip -9` (30,524 and 2,412), 32.2 KiB, 856 bytes under the 33 KiB target of 33,792 bytes. Roy raised the target from 30 KiB for build D, which was 2,126 bytes larger than the 30,665 of the one before, and drawing the staging pull before the pop-up added 70 bytes; the ceiling stays 45 KiB. The header comment of `hero-flow.js` points to this file instead of repeating the layouts, start rules and reduced motion. At gzip's default level, `gzip -6`, they are 33,286 bytes, 32.5 KiB. The Archivo font in `assets/fonts/`, with its license in `assets/fonts/OFL.txt`, only serves this demo page and is not counted: the site serves its own copy, so `npm run hero:swap` leaves it behind.
 - `index.html` is the demo and QA page, and `BEATS.md` is the beat list the component plays.
 - `tools/` holds the Python that draws the three drawings. Nothing loads it, and it does not ship.
 
@@ -82,7 +82,8 @@ What this build has been through, and what is still to run:
 
 - Roy reviewed this build and approved it, and accepted the known issues below for now.
 - `node .agents/skills/hero-flow/scripts/beat-times.mjs` gives the run lengths and the beat times in `BEATS.md` and above.
-- Building the three drawings from `tools/` gives the `DATA` line exactly as it ships, and the script plus the CSS is 32,861 bytes at `gzip -9`.
+- Building the three drawings from `tools/` gives the `DATA` line exactly as it ships, and the script plus the CSS is 32,936 bytes at `gzip -9`.
+- On 3 December 2026 the stylesheet changed for touch, approved by Roy: the hover styles of the transport button and the path choice apply only with a mouse or pen, both buttons drop the tap highlight and keep their labels from a long-press selection, they press to 0.97 instead of 0.96, and with reduced motion they do not scale. The script and the drawings did not change, and `npm run hero:swap` brought the stylesheet into the site at 10:37 (QA.md, Hero Swap).
 - Not yet run on this build: the layout check (`heroCheck.run`) and the transient sweep (`heroCheck.trans`) described in `.agents/skills/hero-flow/references/checks.md`, playback and frame cost in a visible tab, reduced motion in both orders and during a run, `pause()`, the `--font-mono` and `--accent-3` fallbacks on a host page, and the 320 px window. The results recorded for the build before this one no longer apply, because the timeline and the drawings changed.
 - The layout check finds the terminal by its frame's fill, `.hf-term-g .hf-pfill`, and the pop-up by its own, `.hf-popup .hf-pfill`: the frame is now drawn in parts, and the phone draws its terminal before its pop-up.
 

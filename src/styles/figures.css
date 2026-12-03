@@ -1,4 +1,10 @@
-/* Plates and the promotion gate figure on the case study. */
+/* Plates and the promotion gate figure on the case study. Only work pages load this file and case.css. */
+
+.stack-6 { margin-block-start: var(--space-6); }
+.plate-art { border-radius: 22px; }
+
+/* On colored plates, secondary text uses full ink, so every label passes 4.5:1. */
+.plate-art { --fg-2: var(--fg); --fg-3: var(--fg); --fg-secondary: var(--fg); --fg-muted: var(--fg); }
 
 .plate-art {
   --plate: var(--bg-secondary);

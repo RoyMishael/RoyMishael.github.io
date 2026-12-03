@@ -11,15 +11,16 @@ description: How to check a change to roymishael.github.io before handing it ove
 
 Run npm ci after a fresh clone, then npm run qa. It stops at the first failure:
 
-| Step        | Command              | What it checks                                                                                                                             |
-| ----------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Types       | `npm run check`      | Type-checks the project with astro check                                                                                                   |
-| Build       | `npm run build`      | Builds dist/; an entry that breaks the content schema fails it                                                                             |
-| HTML        | `npm run validate`   | Validates every built page with html-validate                                                                                              |
-| Links       | `npm run qa:links`   | Every internal link, anchor, asset, CSS url(), ARIA reference, social image and sitemap URL; outside links go only to the LinkedIn profile |
-| Content     | `npm run qa:content` | Only the seven token colors; no dashes, contact details, banned words, codenames, outside URLs or review leftovers; public package sources |
-| Agent files | `npm run qa:agents`  | Each skill's frontmatter, every link and import in the agent files, and every token color a doc repeats                                    |
-| Weight      | `npm run qa:weight`  | Each page's first-visit weight against its budget                                                                                          |
+| Step        | Command              | What it checks                                                                                                                                                         |
+| ----------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Types       | `npm run check`      | Type-checks the project with astro check                                                                                                                               |
+| Build       | `npm run build`      | Builds dist/; an entry that breaks the content schema fails it                                                                                                         |
+| HTML        | `npm run validate`   | Validates every built page with html-validate                                                                                                                          |
+| Links       | `npm run qa:links`   | Every internal link, anchor, asset, CSS url(), ARIA reference, social image and sitemap URL; outside links go only to the LinkedIn profile                             |
+| Content     | `npm run qa:content` | Only the seven token colors; no dashes, contact details, banned words, codenames, outside URLs or review leftovers; public package sources                             |
+| Motion      | `npm run qa:motion`  | Every :hover inside (hover: hover) and (pointer: fine); no transition: all or ease-in; keyframes move only transform and opacity; every class every page loads is used |
+| Agent files | `npm run qa:agents`  | Each skill's frontmatter, every link and import in the agent files, and every token color a doc repeats                                                                |
+| Weight      | `npm run qa:weight`  | Each page's first-visit weight against its budget                                                                                                                      |
 
 Each failure names the file and the problem. Fix the cause; never loosen a check to let wording or code through.
 
