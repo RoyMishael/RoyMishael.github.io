@@ -1,6 +1,6 @@
 # QA
 
-What was checked, how, and the real results. Latest runs, on 2 December 2026: npm run hero:swap brought in the hero's build D at about 15:18 Israel time, npm ci ran at 15:29, and npm run hero:swap brought in build E, build D with the Staging Group's pull drawn before its rollout, at 17:24. npm run qa passed at 17:24, right after that swap, and again at 17:30, after these notes were updated. None of the browser checks below has run on build D, build E or that day's other changes (Changes Made for Production), apart from one check of the Work link in a background browser view (The Work Link). The browser results below are dated records of earlier builds: the WebKit checks between 10:27 and 10:34 on 1 December, on the build before any hero; the keyboard walk at 21:36 and the Argo CD to Helm drawing's checks between 22:32 and 22:37 on 1 December; and, in Microsoft Edge, the previous flow build's checks between 23:03 and 23:09 on 1 December, then the second review's fixes at 00:22 and the hero's checks again between 00:28 and 00:30 on 2 December.
+What was checked, how, and the real results. Latest runs, on 3 December 2026: npm run qa passed at 09:52 Israel time, after the footer's easter egg became the whole-page Confetti, and again after these notes were updated, and the confetti was checked in a background browser view at 09:56 (The Confetti, in a Background Browser View). On 2 December 2026: npm run hero:swap brought in the hero's build D at about 15:18 Israel time, npm ci ran at 15:29, and npm run hero:swap brought in build E, build D with the Staging Group's pull drawn before its rollout, at 17:24. npm run qa passed at 17:24, right after that swap, and again at 17:30, after these notes were updated. None of the browser checks below has run on build D, build E or that day's other changes (Changes Made for Production), apart from one check of the Work link in a background browser view (The Work Link). The browser results below are dated records of earlier builds: the WebKit checks between 10:27 and 10:34 on 1 December, on the build before any hero; the keyboard walk at 21:36 and the Argo CD to Helm drawing's checks between 22:32 and 22:37 on 1 December; and, in Microsoft Edge, the previous flow build's checks between 23:03 and 23:09 on 1 December, then the second review's fixes at 00:22 and the hero's checks again between 00:28 and 00:30 on 2 December.
 
 ## How to Run
 
@@ -11,22 +11,22 @@ What was checked, how, and the real results. Latest runs, on 2 December 2026: np
 
 ## Build and Static Checks
 
-From npm run qa at 17:24 on 2 December 2026, right after build E was swapped in. It passed again at 17:30, after these notes were updated.
+From npm run qa at 09:52 on 3 December 2026, after the footer's easter egg came in. It passed again after these notes were updated.
 
 | Check             | Tool                                                  | Result                                                                                                                                                                     |
 | ----------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Types             | astro check (@astrojs/check 0.9.12, TypeScript 6.0.3) | 46 files: 0 errors, 0 warnings, 0 hints                                                                                                                                    |
-| Build             | astro build (Astro 7.4.13)                            | 2 pages built in 549 ms: / and /404.html                                                                                                                                   |
+| Types             | astro check (@astrojs/check 0.9.12, TypeScript 6.0.3) | 47 files: 0 errors, 0 warnings, 0 hints                                                                                                                                    |
+| Build             | astro build (Astro 7.4.13)                            | 2 pages built in 477 ms: / and /404.html                                                                                                                                   |
 | HTML              | html-validate 11.21.1, recommended rules              | Both pages valid                                                                                                                                                           |
-| Links and anchors | scripts/check-links.mjs                               | 41 references on 2 pages resolve: links, anchors, assets, CSS url() files, ARIA id references and sitemap URLs. The only outside link is the LinkedIn profile              |
-| Content           | scripts/check-content.mjs                             | 10 built files, 98 repository files and the 521 packages in package-lock.json pass                                                                                         |
+| Links and anchors | scripts/check-links.mjs                               | 40 references on 2 pages resolve: links, anchors, assets, CSS url() files, ARIA id references and sitemap URLs. The only outside link is the LinkedIn profile              |
+| Content           | scripts/check-content.mjs                             | 10 built files, 99 repository files and the 521 packages in package-lock.json pass                                                                                         |
 | Agent files       | scripts/check-agents.mjs                              | 7 skills follow the Agent Skills format; 99 links and imports in 17 agent files resolve; 23 token colors written in 34 Markdown docs match tokens.css                      |
 | Clean install     | npm ci                                                | 407 packages installed from the lockfile in this repository at 15:29 on 2 December 2026; its other entries are builds for other platforms. No dependency has changed since |
 | Weight            | scripts/page-weight.mjs                               | Every page within its budget; see Performance                                                                                                                              |
 
 The content check covers:
 
-- Colors: at 17:24, 1,057 CSS declarations, 0 inline styles and 11 SVG paint attributes used only the seven tokens, each declared once with its approved value (7 token declarations). A var() may fall back only on its own token's approved value, as the hero's stylesheet does for --accent-3. The favicon, a standalone SVG that cannot read the tokens, may use their values only. System colors appear only inside forced colors. The black LinkedIn mark is a PNG.
+- Colors: at 09:52 on 3 December, 1,076 CSS declarations, 0 inline styles and 11 SVG paint attributes used only the seven tokens, each declared once with its approved value (7 token declarations). A var() may fall back only on its own token's approved value, as the hero's stylesheet does for --accent-3. The favicon, a standalone SVG that cannot read the tokens, may use their values only. System colors appear only inside forced colors. The black LinkedIn mark is a PNG.
 - No en or em dashes in the site or in the repository's text, docs included.
 - No email addresses, phone numbers, mailto or tel links, and no invitations to make contact.
 - No banned words or internal codenames, matched against a hashed list.
@@ -173,13 +173,31 @@ On 2 December 2026, before build E was swapped in, on this branch's build served
 - A click with detail 1, as a mouse click or a tap sends, put is-gliding on the html element, whose computed scroll-behavior was then smooth. The address ended in #work, and the class was gone afterwards.
 - The glide itself was not seen: in the hidden page the scroll stayed at 0 px for the 1.25 s it was sampled. Real key presses and taps, and reduced motion, were not tried.
 
+### The Confetti, in a Background Browser View
+
+On 3 December 2026 at 09:56 Israel time, in the app's browser view, which ran in the background: the home page was loaded in same-origin frames at 1440x900, 390x844 and 320x568, scrolled to its end, and Confetti was pressed from a script. A background view draws no frames, so each piece's keyframes were read and its animation was stepped to set times and then finished, instead of watching the flight. Reduced motion was simulated at 390x844 by making the page's reduced motion query report true; the system setting was not changed.
+
+| Size                    | Pieces            | Flights end       | Highest point                     | Landed, from the left edge (pieces per quarter of the width) | Sideways scroll                                     |
+| ----------------------- | ----------------- | ----------------- | --------------------------------- | ------------------------------------------------------------ | --------------------------------------------------- |
+| 1440x900                | 140               | 1,128 to 2,406 ms | 20 px below the top of the screen | 9.8 to 1,411.3 px of 1,423 (37, 30, 43, 30)                  | None at 150, 400, 800 and 1,400 ms or after landing |
+| 390x844                 | 60                | 1,117 to 2,342 ms | 35 px below the top of the screen | 9 to 358.9 px of 373 (16, 14, 13, 17)                        | None                                                |
+| 320x568                 | 60                | 1,206 to 2,298 ms | 29 px below the top of the screen | 10.4 to 295 px of 303 (16, 13, 19, 12)                       | None                                                |
+| 390x844, reduced motion | 60, none animated | At once           | No flight                         | 12 to 355.6 px of 373 (12, 19, 21, 8)                        | None                                                |
+
+- At every size the footer read "If you made it this far, press here for confetti." and Confetti, with no links. The button is 91x44 px, its ring's center 86 px above the bottom of the screen at the end of the page. With the no-js class the footer is not displayed.
+- The layer ran from the top of the screen to the bottom of the page across the page's full width (1,423 of 1,423 px at 1440), in body, above the content at z-index 9 and hidden from screen readers. Every piece started at the ring's center and landed 0 to 12 px above the page's bottom edge; one turned piece at 1440 reached 0.6 px past it, where the layer clips it.
+- The pieces were the release's purple, rgb(124, 94, 194), and teal, rgb(3, 150, 148). The button's ring showed it playing until the last piece landed, then settled.
+- A second press, 60 px up the page, grew the layer to the new top of the screen (960 px tall at 1440), left the landed pieces where they were while they faded (0 px moved) and left one set: 140 at 1440, 60 at the phone sizes.
+- The page as the layer's containing block moves nothing else: at each size, the 5 absolute or fixed elements sat where they sit without it.
+- The 404 page, at 390x844 in the same view at 09:54, has LinkedIn in the masthead and the footer and no Confetti.
+
 ## Keyboard
 
-The tab order below follows the built markup of 2 December 2026, after that day's changes. It was not walked again with real Tab presses, so no focus ring has been seen on this build. The walks recorded under the table ran on 1 December, on builds that still had the GitHub links and two work titles that linked to a page; the built markup drops those stops and keeps the rest of the order.
+The tab order below follows the built markup of 3 December 2026, after the footer's easter egg came in. It was not walked again with real Tab presses, so no focus ring has been seen on this build. The walks recorded under the table ran on 1 December, on builds that still had the GitHub links and two work titles that linked to a page; the built markup drops those stops and keeps the rest of the order.
 
 | Page | Tab order                                                                                                                                          |
 | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Home | Skip to Content, Work, LinkedIn, the hero's Healthy, Check Fails and transport buttons, the five Play Preview buttons, then LinkedIn in the footer |
+| Home | Skip to Content, Work, LinkedIn, the hero's Healthy, Check Fails and transport buttons, the five Play Preview buttons, then Confetti in the footer |
 | 404  | Skip to Content, Roy Mishael (home), LinkedIn, Back to the Home Page, then LinkedIn in the footer                                                  |
 
 - On 1 December every stop showed its focus: a 2 px outline 3 px outside it, in accent, or in ink on the skip link's accent fill. Each stop was in view when focused.
@@ -194,11 +212,11 @@ The tab order below follows the built markup of 2 December 2026, after that day'
 
 ## Accessibility Tree
 
-The landmarks and names below follow the built markup of 2 December 2026, after that day's changes. They were not read again from Edge's accessibility tree: the last read, on 1 December, was on a build with the GitHub link and the case study and article pages. No screen reader has been used.
+The landmarks and names below follow the built markup of 3 December 2026, after the footer's easter egg came in. They were not read again from Edge's accessibility tree: the last read, on 1 December, was on a build with the GitHub link and the case study and article pages. No screen reader has been used.
 
 - Landmarks: a banner holding a navigation (Work and Profiles on the home page, Profiles on the 404 page), main, and contentinfo. Regions: Who I Am, the hero's section and Work on the home page, and Page Not Found.
 - One h1 per page (Roy Mishael on the home page, Page Not Found on the 404 page), h2 for sections and h3 for work blocks.
-- The profile link is named LinkedIn, in the masthead and in the footer, and its mark has empty alt text.
+- The profile link is named LinkedIn, in the masthead and, on the 404 page, in the footer, and its mark has empty alt text. On the home page the footer, shown only with JavaScript, holds the Confetti button instead, and the confetti is hidden from the tree with aria-hidden.
 - The eight work drawings and the five Play Preview icons are hidden from the tree with aria-hidden. Each Play Preview button is named Play Preview: and its piece's title.
 - The hero's heading, A Release, From Git Push to Production, is an h2 under the page's single h1 and before Work, and it names the hero's section. Its two path buttons, Healthy and Check Fails, are a group named Path with aria-pressed. Its text alternative, its polite live region and its drawing, hidden from the tree, are inside the section.
 - On 1 December an Edge extension on the test machine added a Settings link of its own to every page; it is not part of the site.
@@ -231,10 +249,10 @@ scripts/page-weight.mjs, the last step of npm run qa, weighs each page's first v
 
 | Page      | HTML                            | CSS               | JavaScript        | Fonts              | Images           | Icon    | Total    | Budget  |
 | --------- | ------------------------------- | ----------------- | ----------------- | ------------------ | ---------------- | ------- | -------- | ------- |
-| /404.html | 0.9 KiB (inline script 0.1 KiB) | 6.2 KiB (1 file)  | 0.0 KiB (0 files) | 47.2 KiB (2 files) | 1.4 KiB (1 file) | 0.4 KiB | 56.1 KiB | 60 KiB  |
-| /         | 5.4 KiB (inline script 0.9 KiB) | 8.5 KiB (2 files) | 29.8 KiB (1 file) | 47.2 KiB (2 files) | 1.4 KiB (1 file) | 0.4 KiB | 92.8 KiB | 108 KiB |
+| /404.html | 0.9 KiB (inline script 0.1 KiB) | 6.3 KiB (1 file)  | 0.0 KiB (0 files) | 47.2 KiB (2 files) | 1.4 KiB (1 file) | 0.4 KiB | 56.3 KiB | 60 KiB  |
+| /         | 6.5 KiB (inline script 2.0 KiB) | 8.6 KiB (2 files) | 29.8 KiB (1 file) | 47.2 KiB (2 files) | 1.4 KiB (1 file) | 0.4 KiB | 94.0 KiB | 108 KiB |
 
-- With the hero's build E and eight work blocks, each with a drawing of its own, the home page weighs 92.8 KiB of its 108 KiB budget. Build E's script is 30,524 bytes gzipped at level 9 (136,278 bytes stored) and its CSS 2,337 bytes (10,339 bytes stored): 32,861 bytes, or 32.1 KiB, together. That is within the hero's size target of 33 KiB, which Roy raised from 30 KiB on 2 December 2026, and its ceiling of 45 KiB. The demo page's own font files are not copied: the hero's CSS loads no fonts and uses the site's Archivo, so no page would load them.
+- With the hero's build E, eight work blocks, each with a drawing of its own, and the footer's Confetti, the home page weighs 94.0 KiB of its 108 KiB budget on 3 December 2026. Its inline script is 2.0 KiB, 1.1 KiB more than before the confetti. Build E's script is 30,524 bytes gzipped at level 9 (136,278 bytes stored) and its CSS 2,337 bytes (10,339 bytes stored): 32,861 bytes, or 32.1 KiB, together. That is within the hero's size target of 33 KiB, which Roy raised from 30 KiB on 2 December 2026, and its ceiling of 45 KiB. The demo page's own font files are not copied: the hero's CSS loads no fonts and uses the site's Archivo, so no page would load them.
 - Budgets: 108 KiB for the home page, 62 KiB for work pages and 60 KiB for any other page. Each is the page's weight on 1 December 2026 rounded up to a whole KiB, plus 3 KiB for copy, and the home page adds the hero's ceiling of 45 KiB. No byte budget was set before, so these start from that day's weights. No work page is built now, since no entry has a body.
 - npm run qa fails when a page is over its budget. On 1 December, with the home budget lowered to 50 KiB, the check printed "FAIL: / weighs 59.7 KiB, over the 50 KiB budget for the home page." and exited with code 1.
 - The figures this file gave before (58.7, 56.9 and 54.4, labelled KB but measured in KiB) counted the inline JavaScript twice, once inside the HTML, and left out the logo and the favicon.
@@ -281,6 +299,8 @@ scripts/page-weight.mjs, the last step of npm run qa, weighs each page's first v
   - Swapped in the hero's build E with npm run hero:swap at 17:24 Israel time (script b8bd78aedc5a36ce, CSS a89684d595ae6935, markup from index.html 46db46f96c67c797). The Staging Group now pulls chart and image 1.4.2 from Staging ACR right after the release reaches it, before its rolling update, as the Production Group does. The pull's dashes leave while the pop-up is open and draw back, without the chart and image, as it closes. Both paths keep their length (Hero Swap).
   - The Work link in the masthead glides down to the work index on a click or tap, with the browser's own smooth scroll: src/scripts/work-link.js and one rule in base.css. From the keyboard, and with reduced motion, it still jumps at once (The Work Link).
 
+- On 3 December 2026, at Roy's request, the home page's footer lost its line about his work before Microsoft and its LinkedIn link, which stays in the masthead: the site shows the work, not a CV. In their place is an easter egg in Roy's words: the line "If you made it this far, press here for confetti." and the Confetti button. src/scripts/confetti.js throws its pieces, in the release's purple and teal, from the button across the whole page, up to near the top of the screen, and they land along the bottom of the page. With reduced motion they appear where they land, at once. The line points at the button, so without JavaScript the home page has no footer.
+
 ## Publish Workflow
 
 .github/workflows/deploy.yml was added on 2 December 2026. Its first run, on the push of the site's first commit that day, passed and published the site: run 46898463078, with the build job in 27 s and the deploy job in 9 s. Its install from registry.npmjs.org, which this machine cannot reach directly, worked on GitHub's runner. Later runs are listed on the repository's Actions page. This is what the file and the actions define.
@@ -290,7 +310,7 @@ scripts/page-weight.mjs, the last step of npm run qa, weighs each page's first v
 - The deploy job needs build, has pages: write and id-token: write, runs in the github-pages environment and publishes with actions/deploy-pages@v5.
 - Concurrency: one group, pages, with cancel-in-progress false, so one deployment runs at a time.
 - The action versions follow the withastro/action README at v6, read on 2 December 2026.
-- The site publishes from a public repository, RoyMishael/RoyMishael.github.io, which holds one commit of this tree. The repository this tree comes from, portfolio, stays private with its history. GitHub's docs, read on 2 December 2026, say a user site must be in a repository named `<owner>.github.io`, and that Pages on the Free plan needs a public repository. The public repository's Pages source is GitHub Actions (build_type workflow, HTTPS enforced), set through the API on 2 December 2026.
+- The site publishes from a public repository, RoyMishael/RoyMishael.github.io, which gets one new commit of this tree with each publish. The repository this tree comes from, portfolio, stays private with its history. GitHub's docs, read on 2 December 2026, say a user site must be in a repository named `<owner>.github.io`, and that Pages on the Free plan needs a public repository. The public repository's Pages source is GitHub Actions (build_type workflow, HTTPS enforced), set through the API on 2 December 2026.
 - The file parses as YAML: at about 15:40 Israel time on 2 December, node -e with the yaml package (2.9.1, already in node_modules) parsed it with no error into the triggers, permissions, concurrency and two jobs above. js-yaml is not installed and python3 has no yaml module, so neither was used. actionlint is not installed here, so the file was not linted.
 
 ## Hero Swap
@@ -324,6 +344,7 @@ public/og-image.png has not been made again for build D or build E: it still sho
 - Build D, build E and the page changes of 2 December have not been through the browser checks: qa/visual.js, qa/hero-checks.js with motion on and with reduced motion, the keyboard walk and the accessibility tree read are still to come (Browser Checks).
 - public/og-image.png still shows the previous flow build's Released still. It is still to be made again from build E with qa/social-card.js (Social Image).
 - The Work link's glide has not been seen: its one check ran in a hidden browser view, where the page did not scroll, with clicks sent from a script and reduced motion off (The Work Link).
+- The whole-page confetti has not been seen in flight: its one check ran in a background browser view, which draws no frames, with presses sent from a script, and reduced motion was simulated in the page rather than set in the system (The Confetti, in a Background Browser View).
 
 ## Facts Checked
 

@@ -66,8 +66,9 @@ Measured contrast, WCAG 2.2 relative luminance:
 - 150 ms for hover, 220 ms for state changes, 280 ms for swaps and up to 1.9 s for a work drawing.
 - Drawings animate transform and opacity only. The gate figure changes instantly for the keyboard.
 - The Work link glides to the work index on a click or tap and jumps at once from the keyboard.
+- Confetti, at the end of the home page, is the one motion only for fun: each press throws 60 to 140 pieces, by screen width, in the release's purple and teal from it across the whole page, and they land at the bottom of the page within 2.5 s.
 - One centerpiece: only the hero moves on its own. A work drawing plays only when asked, one at a time, and settles on its still, the outcome.
-- With prefers-reduced-motion, no work drawing plays, Play Preview is hidden, press feedback is off, the Work link jumps without gliding and the hero shows its finished drawing. Every still explains its piece on its own.
+- With prefers-reduced-motion, no work drawing plays, Play Preview is hidden, press feedback is off, the Work link jumps without gliding, Confetti lays its pieces where they would land, at once, and the hero shows its finished drawing. Every still explains its piece on its own.
 
 ## Accessibility
 
@@ -75,7 +76,7 @@ WCAG 2.2 AA: text at least 4.5:1, large text and meaningful graphics at least 3:
 
 ## Never
 
-Decorative gradients, glowing orbs, glass or drop shadows; bento grids and cards around everything; decorative terminals or code as decoration (the hero's terminal is the approved exception: real or plausible output of the commands its drawing shows); badges, pills or made-up statistics; icons beyond the two profile marks and the play icon; color for decoration or as the only cue; a new accent, a dark mode or a palette switcher; motion that runs on its own outside the hero. DESIGN.md, Visual Anti-Patterns, is the source.
+Decorative gradients, glowing orbs, glass or drop shadows; bento grids and cards around everything; decorative terminals or code as decoration (the hero's terminal is the approved exception: real or plausible output of the commands its drawing shows); badges, pills or made-up statistics; icons beyond the two profile marks and the play icon; color for decoration (the footer's confetti, in the release's purple and teal and only when asked, is the approved exception) or as the only cue; a new accent, a dark mode or a palette switcher; motion that runs on its own outside the hero. DESIGN.md, Visual Anti-Patterns, is the source.
 
 ## Before Handing Over
 

@@ -52,7 +52,7 @@ How the site is built, and why. DESIGN.md is the source of truth for how it look
 │   │   ├── hero/               FlowHero.astro, the hero's markup
 │   │   └── illustrations/      The eight work drawings and their registry
 │   ├── lib/                    site.ts, work.ts, illustrations.ts, placeholders.ts and rehype-article.mjs
-│   ├── scripts/                hero-island.js, work-drawings.js, work-link.js and gate.js
+│   ├── scripts/                hero-island.js, work-drawings.js, work-link.js, confetti.js and gate.js
 │   └── styles/                 tokens.css, base.css, lead.css, figures.css and case.css
 ├── public/                     Fonts with their license, the LinkedIn mark, the icons, the social image, the hero's script and CSS (hero/flow/), robots.txt and .nojekyll
 ├── scripts/                    serve.mjs, make-icons.mjs, public-lockfile.mjs, hero-swap.mjs and the content, link, agent file and weight checks
@@ -99,20 +99,20 @@ The hero is flow, a line drawing of one release on a tilted ground, from a git p
 
 - No third-party requests: fonts, the LinkedIn mark, CSS and scripts are all served from the site.
 - Fonts are the largest cost: two subsets, preloaded on every page.
-- CSS is one shared file, and the site's own JavaScript is inline: under 1 KiB gzipped on every page (0.9 KiB on the home page). The home page also loads the hero's script, 29.8 KiB gzipped, and its CSS, 2.3 KiB: 32.1 KiB together, within the hero's size target of 33 KiB and its ceiling of 45 KiB.
+- CSS is one shared file, and the site's own JavaScript is inline: 2.0 KiB gzipped on the home page, 1.1 KiB of it added by the footer's confetti, and 0.1 KiB on the 404 page. The home page also loads the hero's script, 29.8 KiB gzipped, and its CSS, 2.3 KiB: 32.1 KiB together, within the hero's size target of 33 KiB and its ceiling of 45 KiB.
 - Weight per page on a first visit, from node scripts/page-weight.mjs: every resource counted once, text gzipped at level 9, fonts and the PNG logo as stored, and the larger of the two favicons. npm run qa fails when a page is over its budget: 108 KiB for the home page (its weight on 1 December 2026 rounded up, plus 3 KiB for copy and the hero's ceiling of 45 KiB), 62 KiB for work pages and 60 KiB for other pages (each page's weight that day rounded up, plus 3 KiB).
 
 | Page      | HTML                            | CSS               | JavaScript        | Fonts              | Images           | Icon    | Total    | Budget  |
 | --------- | ------------------------------- | ----------------- | ----------------- | ------------------ | ---------------- | ------- | -------- | ------- |
-| /404.html | 0.9 KiB (inline script 0.1 KiB) | 6.2 KiB (1 file)  | 0.0 KiB (0 files) | 47.2 KiB (2 files) | 1.4 KiB (1 file) | 0.4 KiB | 56.1 KiB | 60 KiB  |
-| /         | 5.4 KiB (inline script 0.9 KiB) | 8.5 KiB (2 files) | 29.8 KiB (1 file) | 47.2 KiB (2 files) | 1.4 KiB (1 file) | 0.4 KiB | 92.8 KiB | 108 KiB |
+| /404.html | 0.9 KiB (inline script 0.1 KiB) | 6.3 KiB (1 file)  | 0.0 KiB (0 files) | 47.2 KiB (2 files) | 1.4 KiB (1 file) | 0.4 KiB | 56.3 KiB | 60 KiB  |
+| /         | 6.5 KiB (inline script 2.0 KiB) | 8.6 KiB (2 files) | 29.8 KiB (1 file) | 47.2 KiB (2 files) | 1.4 KiB (1 file) | 0.4 KiB | 94.0 KiB | 108 KiB |
 
 ## Deployment
 
 - .github/workflows/deploy.yml publishes the site. It was added on 2 December 2026, and its first run, that day, passed and published the site. It runs on every push to main and on demand, and main is public: every push to it publishes the site. actions/checkout@v7 checks out the repository, then withastro/action@v6 installs with npm from https://registry.npmjs.org/, the only registry in package-lock.json, and with Node 24 (its default) runs npm run qa through its build-cmd input: the type check, the build, the HTML validation and the link, content, agent file and weight checks. Only when all of them pass does it upload dist/, which actions/deploy-pages@v5 then publishes. These action versions follow the withastro/action README at v6, read on 2 December 2026.
 - Permissions are per job: the top level grants none, the build job may only read the repository (contents: read), and only the deploy job, in the github-pages environment, may write to Pages and request the OIDC token that proves where a deployment comes from (pages: write, id-token: write).
 - Concurrency: one group, pages, with cancel-in-progress false, so one deployment runs at a time.
-- The site publishes from a public repository, RoyMishael/RoyMishael.github.io, which holds one commit of this tree. GitHub's docs, read on 2 December 2026, say a user site must be in a repository named `<owner>.github.io`, and that Pages on the Free plan needs a public repository. That repository's Pages source is GitHub Actions (build_type workflow, HTTPS enforced), set through the API on 2 December 2026.
+- The site publishes from a public repository, RoyMishael/RoyMishael.github.io, which gets one new commit of this tree with each publish. GitHub's docs, read on 2 December 2026, say a user site must be in a repository named `<owner>.github.io`, and that Pages on the Free plan needs a public repository. That repository's Pages source is GitHub Actions (build_type workflow, HTTPS enforced), set through the API on 2 December 2026.
 - The site is https://roymishael.github.io with base /.
 
 ## Trade-offs

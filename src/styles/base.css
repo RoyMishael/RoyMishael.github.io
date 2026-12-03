@@ -63,6 +63,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
+  /* The confetti's layer, appended to body, is placed against the whole page, so its bottom edge is the page's. */
+  position: relative;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-block-start: var(--space-6);
@@ -315,8 +317,9 @@ button { font: inherit; color: inherit; }
 
 .entry-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-5); }
 
-/* Play Preview: the control for keyboard and touch. A ring marks it as a button, not a link. */
-.preview {
+/* Play Preview and Confetti: controls for keyboard and touch. A ring marks each as a button, not a link. */
+.preview,
+.egg-button {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -345,11 +348,14 @@ button { font: inherit; color: inherit; }
 }
 
 .preview-icon svg { width: 0.75rem; height: 0.75rem; }
-.preview:active { transform: scale(0.97); }
-.entry.is-playing .preview-icon { border-color: var(--accent); }
+.preview:active,
+.egg-button:active { transform: scale(0.97); }
+.entry.is-playing .preview-icon,
+.egg-button.is-playing .preview-icon { border-color: var(--accent); }
 
 @media (hover: hover) and (pointer: fine) {
-  .preview:hover .preview-icon { border-color: var(--accent); }
+  .preview:hover .preview-icon,
+  .egg-button:hover .preview-icon { border-color: var(--accent); }
 }
 
 .work-note {
@@ -473,7 +479,8 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   
   .preview { display: none; }
-  .preview:active { transform: none; }
+  .preview:active,
+  .egg-button:active { transform: none; }
 }
 
 /* Footer */
@@ -489,7 +496,7 @@ button { font: inherit; color: inherit; }
   color: var(--fg-3);
 }
 
-.before {
+.egg {
   max-width: 44rem;
   font-family: var(--font-text);
   font-size: var(--step-body);
@@ -498,6 +505,33 @@ button { font: inherit; color: inherit; }
 }
 
 .foot-links { display: flex; gap: var(--space-5); }
+
+/* The confetti, thrown by src/scripts/confetti.js from the footer's button across the whole page: the release's purple
+   and teal, only when asked. The layer spans the page's width, from the top of the screen at the press to the bottom of
+   the page; the script sets its height. It sits above the content, clips the pieces so nothing scrolls sideways and
+   lets every click through. Each piece is placed from the layer's bottom edge, so landed pieces stay on the page's. */
+.confetti {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 9;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti-bit {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  width: 7px;
+  height: 11px;
+  border-radius: 1px;
+  background: var(--new);
+}
+
+.confetti-bit.is-ok { background: var(--ok); }
+.confetti-bit.is-strip { width: 4px; height: 14px; }
+.confetti-bit.is-square { width: 8px; height: 8px; }
 
 /* Case study: Direction B's essay, set on D's paper and weights. */
 .row {

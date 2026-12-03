@@ -1,15 +1,22 @@
 ---
-// The footer: on the home page a line about Roy's work before Microsoft, then the profile links on every page.
+// The footer. On the home page it is the easter egg: a line for whoever read this far and the Confetti button, whose
+// pieces src/scripts/confetti.js throws across the whole page. The line points at the button, so without JavaScript
+// the home page has no footer. Other pages keep the LinkedIn link, which every page also has in the masthead.
 import ProfileLinks from './ProfileLinks.astro';
-import { site } from '../lib/site';
 
 interface Props {
-  before?: boolean;
+  egg?: boolean;
 }
 
-const { before = false } = Astro.props;
+const { egg = false } = Astro.props;
 ---
-<footer class="page foot">
-  {before && <p class="before">{site.before}</p>}
-  <p class="foot-links"><ProfileLinks /></p>
-</footer>
+{egg ? (
+  <footer class="page foot js-only">
+    <p class="egg">If you made it this far, press here for confetti.</p>
+    <p class="egg-row"><button class="egg-button" type="button" data-confetti><span class="preview-icon"><svg aria-hidden="true"><use href="#i-play" /></svg></span>Confetti</button></p>
+  </footer>
+) : (
+  <footer class="page foot">
+    <p class="foot-links"><ProfileLinks /></p>
+  </footer>
+)}

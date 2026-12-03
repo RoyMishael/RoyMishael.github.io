@@ -89,7 +89,7 @@ The type scale is fluid with the window width, clamped to these sizes:
 | --step-body                  | 18 to 20 px | Running text, line height 1.6                      |
 | --step-ui, --step-caption    | 15 px       | Meta, figure captions and the gate figure          |
 
-Fixed sizes: the role line 19 px at 600; profile links 17 px at 600; the tools line 16 px at 500; tags, Play Preview, the work note and the footer 15 px; gate labels and placeholders 14 px, the smallest text on the site. Code in an article is 0.9em of its text and never under 14 px. Drawing labels are 17.5 units in a drawing 320 units wide, about 19 px at the drawing's full width of 22rem.
+Fixed sizes: the role line 19 px at 600; profile links 17 px at 600; the tools line 16 px at 500; tags, Play Preview, Confetti, the work note and the footer 15 px; gate labels and placeholders 14 px, the smallest text on the site. Code in an article is 0.9em of its text and never under 14 px. Drawing labels are 17.5 units in a drawing 320 units wide, about 19 px at the drawing's full width of 22rem.
 
 ## Space and Grid
 
@@ -187,7 +187,8 @@ Breakpoints:
 
 ### Footer
 
-- A 1.5 px rule above. On the home page, the line about Roy's work before Microsoft in the body face, then the LinkedIn link on every page.
+- A 1.5 px rule above. On the home page, an easter egg: one line in the body face, "If you made it this far, press here for confetti.", then Confetti, a button that looks like Play Preview, with the play icon in its ring. The line points at the button, so without JavaScript the home page has no footer. Other pages keep the LinkedIn link, and every page has it in the masthead.
+- No CV in the footer: no past jobs and, on the home page, no second LinkedIn link. The site shows the work, and LinkedIn, in the masthead, carries the rest.
 
 ### Not Found Page
 
@@ -212,18 +213,19 @@ Breakpoints:
 - Durations: 150 ms for hover, 220 ms for state changes, 280 ms for swaps, up to 1.9 s for a work drawing.
 - Drawings animate transform and opacity only. The gate figure fades colors over 220 ms for the mouse and changes instantly for the keyboard.
 - The Work link glides down to the work index on a click or tap, with the browser's own smooth scroll. From the keyboard it jumps at once.
+- Confetti, at the end of the home page, is the one motion that is only for fun. Each press throws pieces in the release's two colors, purple for 1.4.2 and teal for passed, from its button across the whole page: they fan out over its full width, up to near the top of the screen, and flutter down to the bottom of the page within 2.5 s. Wider screens get more pieces, one for every 10 px of width, from 60 to 140. They stay there until the next press, which clears them first. Only transform and opacity move.
 - One centerpiece: the hero is the only thing that moves on its own. Work drawings move only when asked, one at a time. Two drawings never move at once: starting a work drawing holds a running hero, which moves again only from its own control.
-- prefers-reduced-motion: no work drawing plays, Play Preview is hidden, no drawing shows a pointer cursor, press feedback is off, the Work link jumps without gliding and the hero shows its finished drawing. Every still explains its piece.
+- prefers-reduced-motion: no work drawing plays, Play Preview is hidden, no drawing shows a pointer cursor, press feedback is off, the Work link jumps without gliding, Confetti lays its pieces where they would land, at once and still, and the hero shows its finished drawing. Every still explains its piece.
 
 ## Accessibility
 
 - The bar is WCAG 2.2 AA.
-- Landmarks: a skip link to the main content, the masthead with its navigation, main and the footer. One h1 per page, h2 for sections and h3 for work blocks.
+- Landmarks: a skip link to the main content, the masthead with its navigation, main and the footer, which on the home page needs JavaScript. One h1 per page, h2 for sections and h3 for work blocks.
 - Focus: a 2 px accent outline 3 px outside the element on :focus-visible, in ink on the skip link's accent fill. Every stop is in view when it takes focus.
 - Names: the profile link is named LinkedIn, and each Play Preview names its piece in its aria-label, which starts with the visible words.
 - Links are underlined at 2 px, so color is never the only cue.
-- Targets: the profile link is at least 24 px tall, Play Preview at least 44 px and the gate figure's case buttons have 8 px of padding above and below.
-- Work drawings are hidden from screen readers; the text of each block carries its meaning. The hero carries its own text alternative and live region.
+- Targets: the profile link is at least 24 px tall, Play Preview and Confetti at least 44 px and the gate figure's case buttons have 8 px of padding above and below.
+- Work drawings and the confetti are hidden from screen readers; the text of each block carries its meaning. The hero carries its own text alternative and live region.
 - The gate figure works without JavaScript, where all three explanations show, and from the keyboard, where focus follows a case and Enter or Space keeps it, with aria-pressed and aria-describedby.
 - Contrast: text at least 4.5:1, large text at least 3:1 and meaningful graphics at least 3:1. The smallest text is 14 px. No text sits on accent-2 or signal.
 
@@ -247,7 +249,7 @@ Breakpoints:
 - No bento grids and no cards around everything: blocks are separated by rules.
 - No decorative terminals, code as decoration, badges, pills or made-up statistics. The hero's terminal is the approved exception: real or plausible output of the commands its drawing shows.
 - No icons beyond the two profile marks and the play icon.
-- No color for decoration and no color as the only cue.
+- No color for decoration and no color as the only cue. The footer's confetti is the approved exception: the release's purple and teal, thrown only when asked.
 - No second accent, no dark mode and no palette switcher.
 - No motion that runs on its own outside the hero.
 
